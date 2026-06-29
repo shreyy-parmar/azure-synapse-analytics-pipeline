@@ -1,0 +1,24 @@
+{
+    "name": "DS_REST_JSONPlaceholder",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "LS_REST_JSONPlaceholder",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "relative_url": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "RestResource",
+        "typeProperties": {
+            "relativeUrl": {
+                "value": "@dataset().relative_url",
+                "type": "Expression"
+            }
+        },
+        "schema": []
+    },
+    "type": "Microsoft.Synapse/workspaces/datasets"
+}

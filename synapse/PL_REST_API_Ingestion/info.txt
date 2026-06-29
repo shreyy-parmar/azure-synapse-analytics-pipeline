@@ -1,0 +1,6 @@
+selected resource name:		PL_REST_API_Ingestion
+selected resource type:		pipeline
+workspace name:			synapse-project3
+workspace location:		canadacentral
+subscription id:		b339dae0-e26f-4157-9dbc-3f65ea0ea720
+time of download (UTC):		Mon, 29 Jun 2026 11:35:27 GMT

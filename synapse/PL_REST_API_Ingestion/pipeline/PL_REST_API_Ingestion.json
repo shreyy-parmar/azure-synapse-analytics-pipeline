@@ -1,0 +1,125 @@
+{
+    "name": "PL_REST_API_Ingestion",
+    "properties": {
+        "activities": [
+            {
+                "name": "ForEach_Endpoints",
+                "type": "ForEach",
+                "dependsOn": [],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@json('[\n  {\"RelativeURL\": \"posts\", \"TargetFile\": \"posts\", \"TargetTable\": \"Gold_Social_Posts\"},\n  {\"RelativeURL\": \"comments\", \"TargetFile\": \"comments\", \"TargetTable\": \"Gold_Social_Comments\"},\n  {\"RelativeURL\": \"users\", \"TargetFile\": \"users\", \"TargetTable\": \"Gold_Social_Users\"},\n  {\"RelativeURL\": \"albums\", \"TargetFile\": \"albums\", \"TargetTable\": \"Gold_Social_Albums\"},\n  {\"RelativeURL\": \"todos\", \"TargetFile\": \"todos\", \"TargetTable\": \"Gold_Social_Todos\"}\n]')\n",
+                        "type": "Expression"
+                    },
+                    "isSequential": true,
+                    "activities": [
+                        {
+                            "name": "Copy_REST_To_ADLS",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.12:00:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "RestSource",
+                                    "httpRequestTimeout": "00:01:40",
+                                    "requestInterval": "00.00:00:00.010",
+                                    "requestMethod": "GET",
+                                    "paginationRules": {
+                                        "supportRFC5988": "true"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "JsonSink",
+                                    "storeSettings": {
+                                        "type": "AzureBlobFSWriteSettings"
+                                    },
+                                    "formatSettings": {
+                                        "type": "JsonWriteSettings"
+                                    }
+                                },
+                                "enableStaging": false
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "DS_REST_JSONPlaceholder",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "relative_url": {
+                                            "value": "@item().RelativeURL",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "DS_ADLS_REST_Sink",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "directory": {
+                                            "value": "@concat('rest_api/', item().TargetFile)",
+                                            "type": "Expression"
+                                        },
+                                        "filename": "@concat(item().TargetFile, '.json')"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "DF_Flatten_To_SQL",
+                            "type": "ExecuteDataFlow",
+                            "dependsOn": [
+                                {
+                                    "activity": "Copy_REST_To_ADLS",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.12:00:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "dataflow": {
+                                    "referenceName": "DF_REST_To_SQL",
+                                    "type": "DataFlowReference",
+                                    "parameters": {
+                                        "target_file": {
+                                            "value": "'@{item().TargetFile}'",
+                                            "type": "Expression"
+                                        },
+                                        "target_table": {
+                                            "value": "'@{item().TargetTable}'",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                },
+                                "compute": {
+                                    "coreCount": 8,
+                                    "computeType": "General"
+                                },
+                                "traceLevel": "Fine"
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "annotations": [],
+        "lastPublishTime": "2026-06-28T11:45:48Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

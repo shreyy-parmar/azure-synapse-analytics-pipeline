@@ -1,0 +1,23 @@
+{
+    "now": "2026-06-29T11:35:27.049Z",
+    "perfNow": 4011514,
+    "diagnosticCorrelation": "c49bbc24-ff5c-43f4-9f53-99d96df3a20b",
+    "source": "DownloadSupportFiles",
+    "environment": {
+        "productName": "a365",
+        "buildVersion": "26.0508.11",
+        "environmentType": 9,
+        "resourceName": "synapse-project3",
+        "resourceRegion": "canadacentral",
+        "resourceGroup": "rg-synapse-analytic",
+        "subscriptionId": "b339dae0-e26f-4157-9dbc-3f65ea0ea720",
+        "sessionId": "ijyEOMP8KRdNAHX+HJWd7Y",
+        "operationId": "h7bhz",
+        "gitType": "live",
+        "loggingKey": "1037ce6b-b39a-4523-9ddf-66f5bfdb3018"
+    },
+    "additionalInfo": {
+        "selectedResource": "PL_REST_API_Ingestion",
+        "selectedResourceType": "pipeline"
+    }
+}
